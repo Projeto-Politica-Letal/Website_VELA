@@ -688,11 +688,24 @@
     }
 
     .media-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      display: flex;
       gap: 20px;
       flex: 1;
+      min-width: 0;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding: 4px 0;
     }
+
+    .media-grid::-webkit-scrollbar { display: none; }
+
+    .media-grid .media-card {
+      flex: 0 0 calc((100% - 40px) / 3);
+      scroll-snap-align: start;
+    }
+
+    .carousel-btn:disabled { opacity: 0.35; cursor: default; }
 
     .media-card {
       border: 1px solid #000;
@@ -912,8 +925,8 @@
         grid-template-columns: 1fr;
       }
 
-      .media-grid {
-        grid-template-columns: 1fr;
+      .media-grid .media-card {
+        flex-basis: 100%;
       }
 
       .team-list {
@@ -1256,9 +1269,9 @@
       <span class="tag-gold">[CITAÇÕES NA MÍDIA]</span>
 
       <div class="carousel-wrapper">
-        <button class="carousel-btn" aria-label="Anterior">&lt;</button>
+        <button class="carousel-btn" id="media-prev" aria-label="Anterior">&lt;</button>
 
-        <div class="media-grid">
+        <div class="media-grid" id="media-grid">
           <!-- Notícia 1 -->
           <a href="https://www1.folha.uol.com.br/poder/2026/02/brasil-teve-mais-de-700-mortos-em-casos-de-violencia-politica-em-20-anos-diz-estudo.shtml" target="_blank" rel="noopener noreferrer" class="media-card">
             <div>
@@ -1269,25 +1282,88 @@
           </a>
 
           <!-- Notícia 2 -->
+          <a href="https://jornaldebrasilia.com.br/noticias/politica-e-poder/brasil-teve-mais-de-700-mortos-em-casos-de-violencia-politica-em-20-anos-diz-estudo/" target="_blank" rel="noopener noreferrer" class="media-card">
+            <div>
+              <span class="media-badge">Jornal de Brasília</span>
+              <div class="media-date">07 de fevereiro de 2026</div>
+            </div>
+            <h3 class="media-headline">Brasil teve mais de 700 mortos em casos de violência política em 20 anos, diz estudo</h3>
+          </a>
+
+          <!-- Notícia 3 -->
           <a href="https://www.infomoney.com.br/politica/violencia-politica-no-brasil-fez-1-228-vitimas-em-20-anos-aponta-estudo/" target="_blank" rel="noopener noreferrer" class="media-card">
             <div>
-              <span class="media-badge">Info Money</span>
+              <span class="media-badge">InfoMoney</span>
               <div class="media-date">07 de fevereiro de 2026</div>
             </div>
             <h3 class="media-headline">Violência política no Brasil fez 1.228 vítimas em 20 anos, aponta estudo</h3>
           </a>
 
-          <!-- Notícia 3 -->
-          <a href="https://www.poder360.com.br/poder-seguranca-publica/brasil-teve-760-mortos-em-casos-de-violencia-politica-em-20-anos/" target="_blank" rel="noopener noreferrer" class="media-card">
+          <!-- Notícia 4 -->
+          <a href="https://www.goias246.com.br/noticia/30042/todas/violencia-politica-matou-760-pessoas-no-brasil-em-20-anos-aponta-estudo-da-usp-e-do-cebrap.html" target="_blank" rel="noopener noreferrer" class="media-card">
             <div>
-              <span class="media-badge">Poder360</span>
+              <span class="media-badge">Goiás 246</span>
               <div class="media-date">07 de fevereiro de 2026</div>
             </div>
-            <h3 class="media-headline">Brasil teve 760 mortos em casos de violência política em 20 anos</h3>
+            <h3 class="media-headline">Goiás 246 repercute os principais achados da pesquisa</h3>
+          </a>
+
+          <!-- Notícia 5 -->
+          <a href="https://conjur.com.br/2026-fev-08/mais-de-1-mil-pessoas-foram-vitimas-de-violencia-politica-letal-entre-2003-e-2023/" target="_blank" rel="noopener noreferrer" class="media-card">
+            <div>
+              <span class="media-badge">Consultor Jurídico</span>
+              <div class="media-date">08 de fevereiro de 2026</div>
+            </div>
+            <h3 class="media-headline">Portal Consultor Jurídico repercute os principais achados da pesquisa</h3>
+          </a>
+
+          <!-- Notícia 6 -->
+          <a href="https://valor.globo.com/politica/pergunte-aos-dados/post/2026/02/no-brasil-guerra-em-eleicao-nao-e-metafora.ghtml" target="_blank" rel="noopener noreferrer" class="media-card">
+            <div>
+              <span class="media-badge">Valor Econômico</span>
+              <div class="media-date">10 de fevereiro de 2026</div>
+            </div>
+            <h3 class="media-headline">No Brasil, guerra em eleição não é metáfora</h3>
+          </a>
+
+          <!-- Notícia 7 -->
+          <a href="https://www.bancariosbahia.org.br/noticia/42367,violencia-politica-e-realidade-cada-vez-mais-frequente" target="_blank" rel="noopener noreferrer" class="media-card">
+            <div>
+              <span class="media-badge">Bancários Bahia</span>
+              <div class="media-date">10 de fevereiro de 2026</div>
+            </div>
+            <h3 class="media-headline">Sindicato dos Bancários repercute os principais achados da pesquisa</h3>
+          </a>
+
+          <!-- Notícia 8 -->
+          <a href="https://revistaafirmativa.com.br/brasil-teve-760-mortos-violencia-politica/" target="_blank" rel="noopener noreferrer" class="media-card">
+            <div>
+              <span class="media-badge">Revista Afirmativa</span>
+              <div class="media-date">11 de fevereiro de 2026</div>
+            </div>
+            <h3 class="media-headline">Revista Afirmativa repercute os principais achados da pesquisa</h3>
+          </a>
+
+          <!-- Notícia 9 -->
+          <a href="https://www.cartacapital.com.br/politica/violencia-sistemica/" target="_blank" rel="noopener noreferrer" class="media-card">
+            <div>
+              <span class="media-badge">Carta Capital</span>
+              <div class="media-date">12 de fevereiro de 2026</div>
+            </div>
+            <h3 class="media-headline">Violência sistêmica</h3>
+          </a>
+
+          <!-- Notícia 10 -->
+          <a href="https://oglobo.globo.com/rio/noticia/2026/02/25/queima-de-arquivo-misoginia-racismo-e-discriminacao-as-frases-do-voto-de-moraes-no-julgamento-do-caso-marielle.ghtml" target="_blank" rel="noopener noreferrer" class="media-card">
+            <div>
+              <span class="media-badge">O Globo</span>
+              <div class="media-date">25 de fevereiro de 2026</div>
+            </div>
+            <h3 class="media-headline">“Queima de arquivo, misoginia e racismo”: as frases do voto de Moraes no julgamento do caso Marielle</h3>
           </a>
         </div>
 
-        <button class="carousel-btn" aria-label="Próximo">&gt;</button>
+        <button class="carousel-btn" id="media-next" aria-label="Próximo">&gt;</button>
       </div>
     </div>
   </section>
@@ -1387,9 +1463,6 @@
         <a href="https://www.instagram.com/violenciapoliticaletal/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
           <img src="assets/img/icon-instagram.png" alt="Instagram">
         </a>
-        <a href="https://www.linkedin.com/company/cebrap/posts/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-          <img src="assets/img/icon-linkedin.png" alt="LinkedIn">
-        </a>
       </div>
 
       <!-- Logos Institucionais -->
@@ -1420,6 +1493,31 @@
       </div>
     </div>
   </footer>
+
+  <!-- ================= CARROSSEL DE REPERCUSSÃO NA MÍDIA ================= -->
+  <script>
+    (function () {
+      const grid = document.getElementById("media-grid");
+      const prev = document.getElementById("media-prev");
+      const next = document.getElementById("media-next");
+      if (!grid || !prev || !next) return;
+
+      function passo() {
+        const c = grid.querySelector(".media-card");
+        const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
+        return c ? c.getBoundingClientRect().width + gap : grid.clientWidth;
+      }
+      function atualiza() {
+        prev.disabled = grid.scrollLeft <= 2;
+        next.disabled = grid.scrollLeft >= grid.scrollWidth - grid.clientWidth - 2;
+      }
+      prev.addEventListener("click", () => grid.scrollBy({ left: -passo(), behavior: "smooth" }));
+      next.addEventListener("click", () => grid.scrollBy({ left: passo(), behavior: "smooth" }));
+      grid.addEventListener("scroll", atualiza, { passive: true });
+      window.addEventListener("resize", atualiza);
+      atualiza();
+    })();
+  </script>
 
   <!-- ================= CADASTRO NO BOLETIM (Google Sheets via Apps Script) ================= -->
   <script>
