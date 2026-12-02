@@ -1,12 +1,15 @@
+
 # app.R (versão pública: Monitor + gráficos, lê monitor_data.rds)
 source("global.R")
 source("R/ui_vela.R")
 
 vela_fmt <- function(x) format(round(as.numeric(x)), big.mark = ".", decimal.mark = ",", scientific = FALSE)
 
-# Ranking de cidades e total, calculados em scripts/exporta_monitor.R
+# Ranking de cidades e total
 rank_cidades <- app_data$rank_cidades
 n_total      <- app_data$n_total
+# N do gráfico de linhas: todos os casos da série anual
+n_timeline   <- sum(app_data$timeline$annual_series$n)
 
 # ==============================================================================
 # SEÇÃO MONITOR (mapa + filtros)
@@ -51,13 +54,11 @@ vela_charts <- function() {
     div(class = "vela-wrap",
         div(class = "vela-charts__intro",
             h2("Conheça os principais dados sobre a violência política letal no Brasil"),
-            p("Os gráficos abaixo apresentam análises produzidas pela equipe do VELA com base nos dados sistematizados")),
+            p("Os gráficos abaixo apresentam análises produzidas pela equipe do Vela com base nos dados sistematizados")),
         div(class = "vela-chart",
-            h3("Letalidade política por período eleitoral"),
-            plotlyOutput("tl_annual", height = 380)),
-        div(class = "vela-chart",
-            h3("Acumulado de Eventos"),
-            plotlyOutput("tl_cumulative", height = 380)),
+            h3("Violência política letal contra políticos por eleições federais"),
+            plotlyOutput("tl_annual", height = 380),
+            p(class = "vela-chart__note", paste0("n = ", vela_fmt(n_timeline)))),
         div(class = "vela-chart",
             h3("Cidades mais violentas para políticos e ativistas"),
             tags$ol(class = "vela-rank",
@@ -79,7 +80,26 @@ vela_charts <- function() {
 ui <- fluidPage(
   tags$head(
     tags$link(rel = "stylesheet", type = "text/css", href = "styles.css"),
-    vela_head()   # fontes + vela.css
+    vela_head(),  # fontes + vela.css
+    # Informa a altura do conteúdo ao site que embute o app (iframe), para o
+    # iframe se ajustar e não precisar de barra de rolagem.
+    tags$script(HTML("
+      (function () {
+        function send() {
+          var el = document.querySelector('.vela-page');
+          if (!el || window.parent === window) return;
+          var h = Math.ceil(el.getBoundingClientRect().height);
+          window.parent.postMessage({ type: 'vela:height', height: h }, '*');
+        }
+        window.addEventListener('load', send);
+        window.addEventListener('resize', send);
+        document.addEventListener('DOMContentLoaded', function () {
+          var el = document.querySelector('.vela-page');
+          if (el && window.ResizeObserver) new ResizeObserver(send).observe(el);
+          send();
+        });
+      })();
+    "))
   ),
   div(class = "vela-page",
       vela_monitor(),
@@ -132,14 +152,13 @@ server <- function(input, output, session) {
   # ---- Gráficos --------------------------------------------------------------
   output$tl_annual <- renderPlotly({
     req(app_data$timeline$annual_series, app_data$timeline$annual_by_tipo, app_data$timeline$term_lookup)
+    # Em telas estreitas (celular) os nomes dos governos são escalonados em duas linhas
+    w <- session$clientData$output_tl_annual_width
+    narrow <- !is.null(w) && w < 600
     plot_timeline_annual(app_data$timeline$annual_series,
                          app_data$timeline$annual_by_tipo,
-                         app_data$timeline$term_lookup) %>% vela_plotly("light")
-  })
-
-  output$tl_cumulative <- renderPlotly({
-    req(app_data$timeline$annual_series)
-    plot_timeline_cumulative(app_data$timeline$annual_series) %>% vela_plotly("light")
+                         app_data$timeline$term_lookup,
+                         narrow = narrow) %>% vela_plotly("light")
   })
 }
 
