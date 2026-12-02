@@ -1,4 +1,3 @@
-
 /* ==========================================================
    VELA - estilos baseados no Figma (frame "Desktop", 1280px)
    Valores marcados com (~) foram estimados pelos prints e
@@ -216,6 +215,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 140px; }
 .vela-chart { max-width: 1022px; margin: 110px auto 0; }
 .vela-chart h3 { text-align: center; font-weight: 400; font-size: 32px; margin: 0 0 40px; }
 .vela-chart__note { font-style: italic; font-size: 10px; text-align: center; }
+.vela-chart__desc { max-width: 720px; margin: 18px auto 0; font-size: 15px; line-height: 1.5; text-align: center; }
 /* o letter-spacing negativo do .vela-page era herdado pelos textos dos gráficos (letras coladas) */
 .js-plotly-plot, .js-plotly-plot text { letter-spacing: 0 !important; }
 
