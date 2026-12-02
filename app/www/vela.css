@@ -1,3 +1,4 @@
+
 /* ==========================================================
    VELA - estilos baseados no Figma (frame "Desktop", 1280px)
    Valores marcados com (~) foram estimados pelos prints e
@@ -43,7 +44,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 140px; }
 
 .vela-page {
-  min-height: 100vh;
+  min-height: 0;   /* sem 100vh: a altura real do conteúdo é enviada ao site (iframe) */
   background: var(--vela-black);
   color: var(--vela-cream);
   font-family: var(--font-display);
@@ -215,6 +216,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 140px; }
 .vela-chart { max-width: 1022px; margin: 110px auto 0; }
 .vela-chart h3 { text-align: center; font-weight: 400; font-size: 32px; margin: 0 0 40px; }
 .vela-chart__note { font-style: italic; font-size: 10px; text-align: center; }
+/* o letter-spacing negativo do .vela-page era herdado pelos textos dos gráficos (letras coladas) */
+.js-plotly-plot, .js-plotly-plot text { letter-spacing: 0 !important; }
 
 /* ranking de cidades (barras) */
 .vela-rank { list-style: none; padding: 0; margin: 0 auto; max-width: 800px; }
@@ -313,6 +316,13 @@ html { scroll-behavior: smooth; scroll-padding-top: 140px; }
    MOBILE
    ========================================================== */
 @media (max-width: 900px) {
+  .vela-wrap { padding: 0 20px; }
+  .vela-monitor h2, .vela-title { font-size: 56px; }
+  .vela-monitor__grid > * { min-width: 0; }
+  .vela-charts { padding: 70px 0; }
+  .vela-charts__intro h2 { font-size: 28px; }
+  .vela-chart { margin-top: 64px; }
+  .vela-chart h3 { font-size: 22px; margin-bottom: 24px; }
   .vela-header { height: auto; }
   .vela-header__in { flex-wrap: wrap; padding: 16px 20px; }
   .vela-nav { order: 3; width: 100%; gap: 20px; overflow-x: auto; }
