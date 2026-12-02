@@ -58,7 +58,9 @@ vela_charts <- function() {
         div(class = "vela-chart",
             h3("Violência política letal contra políticos por eleições federais"),
             plotlyOutput("tl_annual", height = 380),
-            p(class = "vela-chart__note", paste0("n = ", vela_fmt(n_timeline)))),
+            p(class = "vela-chart__note", paste0("n = ", vela_fmt(n_timeline))),
+            p(class = "vela-chart__desc",
+              "O gráfico mostra, ano a ano, o número de casos de violência política letal contra políticos, com uma linha para cada tipo de ação. As linhas verticais marcam o início de cada governo federal.")),
         div(class = "vela-chart",
             h3("Cidades mais violentas para políticos e ativistas"),
             tags$ol(class = "vela-rank",
@@ -69,7 +71,9 @@ vela_charts <- function() {
                         div(class = "bar", style = sprintf("width:%.1f%%", 100 * r$n / maxv),
                             span(sprintf("%s (%s)", r$cidade, r$uf)), tags$b(r$n)))
                     })),
-            p(class = "vela-chart__note", paste0("n = ", vela_fmt(n_total))))
+            p(class = "vela-chart__note", paste0("n = ", vela_fmt(n_total))),
+            p(class = "vela-chart__desc",
+              sprintf("O gráfico mostra as %d cidades com o maior número de casos registrados no período. O comprimento de cada barra e o número ao lado indicam a quantidade de casos na cidade.", nrow(rank_cidades))))
     )
   )
 }
