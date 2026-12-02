@@ -1,14 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VELA — Observatório da Violência Política Letal</title>
+  <title>Vela — Observatório da Violência Política Letal</title>
   
   <!-- Importação da fonte Plus Jakarta Sans / Inter para aproximar a identidade visual -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -108,6 +109,50 @@
 
     .lang-switch a.active-lang {
       color: var(--text-light);
+    }
+
+    /* Idiomas ainda não disponíveis: visíveis, mas sem ação */
+    .lang-switch .lang-disabled {
+      cursor: default;
+    }
+
+    /* Botão do menu mobile (oculto no desktop) */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      width: 36px;
+      height: 36px;
+      padding: 8px 6px;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-toggle span {
+      display: block;
+      height: 2px;
+      background: var(--text-light);
+    }
+
+    /* Títulos e etiquetas usados no Monitor, Boletins e Repercussões */
+    .section-title-lg {
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .tag-gold {
+      display: block;
+      color: var(--accent-gold);
+      font-size: 0.8rem;
+      font-weight: 300;
+      margin-top: 4px;
+    }
+
+    #monitor .container {
+      padding-top: 70px;
+      padding-bottom: 24px;
     }
 
     /* ================= PLACEHOLDER IFRAME ================= */
@@ -309,10 +354,22 @@
     .olhar-5 { grid-column: 1 / 7; grid-row: 3; }
     .olhar-6 { grid-column: 6 / 12; grid-row: 3; }
 
+    /* Texto final do Início: leve, com destaques em peso maior (como no Figma) */
     .hero-footer-text {
-      font-size: 1.35rem;
-      max-width: 600px;
+      font-size: clamp(1.6rem, 3.4vw, 2.5rem);
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      max-width: 717px;
       margin: 0 auto;
+    }
+
+    .hero-footer-text .hl-regular {
+      font-weight: 600;
+    }
+
+    .hero-footer-text .hl-heavy {
+      font-weight: 800;
     }
     
     /* ================= SEÇÃO METODOLOGIA ================= */
@@ -544,7 +601,7 @@
       gap: 10px;
     }
 
-    /* ================= SEÇÃO SOBRE O VELA ================= */
+    /* ================= SEÇÃO SOBRE O Vela ================= */
     #sobre {
       background-color: #363636;
       padding: 80px 0 90px;
@@ -587,7 +644,7 @@
       font-weight: 700;
     }
 
-    /* ================= SEÇÃO APOIE O VELA ================= */
+    /* ================= SEÇÃO APOIE O Vela ================= */
     #apoie {
       background-color: var(--bg-black);
       padding: 90px 0;
@@ -894,8 +951,33 @@
         justify-content: center;
       }
 
+      .nav-toggle {
+        display: flex;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-black);
+        border-bottom: 1px solid #222;
+      }
+
+      nav.open {
+        display: block;
+      }
+
       nav ul {
-        display: none; /* Recomenda-se adicionar menu hambúrguer para mobile */
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 24px 16px;
+      }
+
+      nav ul li a {
+        display: inline-block;
+        padding: 12px 0 8px;
       }
     }
   </style>
@@ -906,14 +988,15 @@
   <header>
     <div class="container nav-wrapper">
       <a href="#inicio" class="logo-area">
-        <!-- ARQUIVO EXTERNO: Logo VELA -->
-        <img src="assets/img/logo-vela.png" alt="VELA - Observatório da Violência Política Letal">
+        <!-- ARQUIVO EXTERNO: Logo Vela -->
+        <img src="assets/img/logo-vela.png" alt="Vela - Observatório da Violência Política Letal">
       </a>
 
-      <nav>
+      <nav id="menu-principal">
         <ul>
           <li><a href="#inicio" class="active">Início</a></li>
           <li><a href="#monitor">Monitor</a></li>
+          <li><a href="#publicacoes">Publicações</a></li>
           <li><a href="#sobre">Sobre</a></li>
           <li><a href="#equipe">Equipe</a></li>
           <li><a href="#repercussoes">Repercussões</a></li>
@@ -921,9 +1004,14 @@
       </nav>
 
       <div class="lang-switch">
-        <a href="#" class="active-lang">PT</a>
-        <a href="#">EN</a>
+        <a href="#" class="active-lang" onclick="event.preventDefault()">PT</a>
+        <span class="lang-disabled" aria-disabled="true">EN</span>
+        <span class="lang-disabled" aria-disabled="true">ES</span>
       </div>
+
+      <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
 
@@ -1030,7 +1118,7 @@
       </div>
 
       <p class="hero-footer-text">
-        Os casos afetaram <strong>todos os 27 estados</strong> brasileiros e um total de <strong><span id="stat-cidades" data-stat-key="total_cidades" data-fallback="532">0</span> cidades</strong>.
+        Os casos afetaram <strong class="hl-regular">todos os 27 estados</strong> brasileiros e um total de <strong class="hl-heavy"><span id="stat-cidades" data-stat-key="total_cidades" data-fallback="532">0</span> cidades</strong>.
       </p>
     </div>
   </section>
@@ -1049,7 +1137,7 @@
       height="2400"
       style="border:0; display:block;"
       loading="lazy"
-      title="Monitor VELA">
+      title="Monitor Vela">
     </iframe>
   </section>
   
@@ -1059,7 +1147,7 @@
       <h2 class="title-with-square">Metodologia</h2>
       
       <p class="metodologia-text">
-        O VELA emprega uma metodologia adaptada da <strong>Análise de Eventos de Protesto (AEP)</strong> para identificar e codificar sistematicamente eventos de violência política letal a partir de fontes jornalísticas. As principais fontes de dados são dois veículos de comunicação brasileiros do grupo Globo, selecionados por sua ampla cobertura nacional: a plataforma digital G1 (2010–2023) e o jornal impresso digitalizado O Globo (2003–2013). Apesar das limitações inerentes à análise de eventos baseada em jornais, diversos fatores corroboram a confiabilidade das conclusões.
+        O Vela emprega uma metodologia adaptada da <strong>Análise de Eventos de Protesto (AEP)</strong> para identificar e codificar sistematicamente eventos de violência política letal a partir de fontes jornalísticas. As principais fontes de dados são dois veículos de comunicação brasileiros do grupo Globo, selecionados por sua ampla cobertura nacional: a plataforma digital G1 (2010–2023) e o jornal impresso digitalizado O Globo (2003–2013). Apesar das limitações inerentes à análise de eventos baseada em jornais, diversos fatores corroboram a confiabilidade das conclusões.
       </p>
 
       <!-- ARQUIVO EXTERNO: PDF do Protocolo -->
@@ -1083,7 +1171,7 @@
             <div class="pub-year">2026</div>
             <div class="pub-cover">
               <!-- ARQUIVO EXTERNO: Capa da publicação -->
-              <img src="assets/img/capa-deadly-democracy.jpg" alt="Capa Deadly Democracy">
+              <img src="assets/img/capa-deadly-democracy.png" alt="Capa Deadly Democracy">
             </div>
             <!-- ARQUIVO EXTERNO: PDF da publicação -->
             <a href="assets/docs/deadly-democracy-2026.pdf" target="_blank" class="btn-download-sm">Download</a>
@@ -1103,8 +1191,8 @@
     <div class="container newsletter-grid">
       <div class="newsletter-info">
         <span class="tag-gold" style="margin-bottom: 8px;">[ATUALIZAÇÕES &amp; ALERTAS]</span>
-        <h2>Receba os Boletins de Monitoramento do VELA</h2>
-        <p>Acompanhe o VELA.</p>
+        <h2>Receba os Boletins de Monitoramento do Vela</h2>
+        <p>Acompanhe o Vela.</p>
       </div>
 
       <div class="newsletter-form-box">
@@ -1129,7 +1217,7 @@
           <div class="form-footer">
             <label class="checkbox-label">
               <input type="checkbox" name="aceite" required>
-              <span>Concordo em receber informes do VELA</span>
+              <span>Concordo em receber informes do Vela</span>
             </label>
 
             <button type="submit" class="btn-submit-newsletter">
@@ -1141,7 +1229,7 @@
     </div>
   </section>
 
-  <!-- ================= 6. SEÇÃO SOBRE O VELA ================= -->
+  <!-- ================= 6. SEÇÃO SOBRE O Vela ================= -->
   <section id="sobre">
     <div class="container">
       <h2 class="title-with-square">Sobre o Vela</h2>
@@ -1165,13 +1253,13 @@
     </div>
   </section>
 
-  <!-- ================= 7. SEÇÃO APOIE O VELA ================= -->
+  <!-- ================= 7. SEÇÃO APOIE O Vela ================= -->
   <section id="apoie">
     <div class="container">
-      <h2 class="title-with-square">Apoie o VELA</h2>
+      <h2 class="title-with-square">Apoie o Vela</h2>
 
       <p class="apoie-intro">
-        A continuidade do VELA depende de parcerias que reconheçam o valor estratégico de um monitoramento de acesso público. Há diferentes formas de contribuir.
+        A continuidade do Vela depende de parcerias que reconheçam o valor estratégico de um monitoramento de acesso público. Há diferentes formas de contribuir.
       </p>
 
       <div class="apoie-columns">
@@ -1185,13 +1273,13 @@
         <div class="apoie-col">
           <h3>Parcerias Institucionais</h3>
           <p>
-            O VELA almeja parcerias com organizações da sociedade civil, grupos de pesquisa e formuladores de políticas públicas, que ampliem seu alcance e divulgação e consolidem o tema na agenda de quem tem capacidade de agir sobre ele. Cada parceria é também uma ponte para novos públicos e possibilidades de incidência política.
+            O Vela almeja parcerias com organizações da sociedade civil, grupos de pesquisa e formuladores de políticas públicas, que ampliem seu alcance e divulgação e consolidem o tema na agenda de quem tem capacidade de agir sobre ele. Cada parceria é também uma ponte para novos públicos e possibilidades de incidência política.
           </p>
         </div>
       </div>
 
       <p class="apoie-cta-text">
-        A pesquisa já demonstrou seu impacto antes mesmo do VELA existir.<br>
+        A pesquisa já demonstrou seu impacto antes mesmo do Vela existir.<br>
         O próximo passo depende de parceiros dispostos a tornar esse trabalho permanente.
       </p>
 
@@ -1233,7 +1321,7 @@
           <a href="#" target="_blank" class="media-card">
             <div>
               <span class="media-badge">Goiás24h</span>
-              <div class="media-date">&nbsp;</div>
+              <div class="media-date">07 de fevereiro de 2026</div>
             </div>
             <h3 class="media-headline">Violência política matou 760 pessoas no Brasil em 20 anos aponta estudo da usp e do cebrap</h3>
           </a>
@@ -1361,7 +1449,6 @@
             <img src="assets/img/logo-fapesp.png" alt="FAPESP">
             <img src="assets/img/logo-global-initiative.png" alt="Global Initiative">
             <img src="assets/img/logo-alari.png" alt="Afro-Latin American Research Institute">
-            <img src="assets/img/logo-harvard.png" alt="Harvard University">
           </div>
         </div>
       </div>
@@ -1465,6 +1552,37 @@
         animateElement(el, rawValue);
       });
     });
+
+    // Menu mobile
+    const navToggle = document.querySelector(".nav-toggle");
+    const mainNav = document.getElementById("menu-principal");
+    if (navToggle && mainNav) {
+      navToggle.addEventListener("click", () => {
+        const open = mainNav.classList.toggle("open");
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      mainNav.querySelectorAll("a").forEach((a) =>
+        a.addEventListener("click", () => {
+          mainNav.classList.remove("open");
+          navToggle.setAttribute("aria-expanded", "false");
+        })
+      );
+    }
+
+    // Altura do Monitor: o app Shiny poderá enviar {type: "vela:height", height: N}
+    // para o iframe se ajustar ao conteúdo e dispensar a barra de rolagem interna.
+    const monitorFrame = document.getElementById("vela-monitor");
+    if (monitorFrame) {
+      const monitorOrigin = new URL(monitorFrame.src).origin;
+      window.addEventListener("message", (event) => {
+        if (event.origin !== monitorOrigin) return;
+        const data = event.data || {};
+        if (data.type === "vela:height" && Number.isFinite(data.height)) {
+          monitorFrame.style.height = Math.ceil(data.height) + "px";
+          monitorFrame.setAttribute("height", Math.ceil(data.height));
+        }
+      });
+    }
   </script>
 
 </body>
