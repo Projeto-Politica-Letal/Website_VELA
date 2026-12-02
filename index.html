@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -547,6 +548,22 @@
       cursor: pointer;
     }
 
+    .newsletter-form-box form { position: relative; }
+
+    .boletim-msg {
+      margin-top: 16px;
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-left: 3px solid var(--accent-gold);
+      background-color: rgba(255, 255, 255, 0.06);
+      color: #FFF;
+    }
+
+    .boletim-msg.erro { border-left-color: var(--accent-rust); }
+
+    .btn-submit-newsletter:disabled { opacity: 0.6; cursor: wait; }
+
     .btn-submit-newsletter {
       background-color: var(--accent-rust);
       color: var(--text-light);
@@ -612,9 +629,16 @@
       text-align: center;
     }
 
+    .apoie-head {
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto 60px;
+      text-align: left;
+    }
+
     .apoie-intro {
       max-width: 440px;
-      margin: 0 auto 60px;
+      margin: 0;
       font-size: 0.95rem;
       color: #DDD;
       text-align: left;
@@ -714,6 +738,7 @@
     #equipe {
       background-color: var(--bg-black);
       padding: 90px 0 100px;
+      overflow-x: clip;
     }
 
     .team-list {
@@ -721,6 +746,8 @@
       flex-direction: column;
       gap: 20px;
       margin-top: 32px;
+      /* estende os cards até a borda direita da tela */
+      margin-right: calc((100% - 100vw) / 2);
     }
 
     .team-card {
@@ -888,6 +915,10 @@
 
       .media-grid {
         grid-template-columns: 1fr;
+      }
+
+      .team-list {
+        margin-right: 0;
       }
 
       .team-card {
@@ -1121,7 +1152,7 @@
 
       <div class="newsletter-form-box">
         <!-- INTEGRAR ACTION / BACKEND DO FORMULÁRIO -->
-        <form action="#" method="POST">
+        <form id="form-boletim" action="#" method="POST" novalidate>
           <div class="form-row-2">
             <div class="form-group" style="margin-bottom: 0;">
               <label for="nome">Nome Completo *</label>
@@ -1138,6 +1169,9 @@
             <input type="text" id="instituicao" name="instituicao" placeholder="Ex: Universidade, Redação Jornalística, Tribunal ou Movimento Social">
           </div>
 
+          <!-- campo isca anti-robô: deve ficar vazio -->
+          <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; opacity:0; height:0; width:0;">
+
           <div class="form-footer">
             <label class="checkbox-label">
               <input type="checkbox" name="aceite" required>
@@ -1148,6 +1182,7 @@
               Cadastrar no Boletim <span>&rarr;</span>
             </button>
           </div>
+          <p id="boletim-msg" class="boletim-msg" role="status" aria-live="polite" hidden></p>
         </form>
       </div>
     </div>
@@ -1180,11 +1215,13 @@
   <!-- ================= 7. SEÇÃO APOIE O Vela ================= -->
   <section id="apoie">
     <div class="container">
-      <h2 class="title-with-square">Apoie o Vela</h2>
+      <div class="apoie-head">
+        <h2 class="title-with-square">Apoie o Vela</h2>
 
-      <p class="apoie-intro">
-        A continuidade do Vela depende de parcerias que reconheçam o valor estratégico de um monitoramento de acesso público. Há diferentes formas de contribuir.
-      </p>
+        <p class="apoie-intro">
+          A continuidade do Vela depende de parcerias que reconheçam o valor estratégico de um monitoramento de acesso público. Há diferentes formas de contribuir.
+        </p>
+      </div>
 
       <div class="apoie-columns">
         <div class="apoie-col">
@@ -1384,6 +1421,60 @@
       </div>
     </div>
   </footer>
+
+  <!-- ================= CADASTRO NO BOLETIM (Google Sheets via Apps Script) ================= -->
+  <script>
+    (function () {
+      // Cole aqui a URL do app da Web gerado no Google Apps Script (termina em /exec)
+      const BOLETIM_URL = "https://script.google.com/macros/s/AKfycbylnm_ZU0MrH7PqdnvzL1WssyLKw0LVkRIOLe1mSBx-3vlUkr92bUOcHGzxYKyCnEsE/exec";
+
+      const form = document.getElementById("form-boletim");
+      const msg = document.getElementById("boletim-msg");
+      if (!form) return;
+      const btn = form.querySelector(".btn-submit-newsletter");
+
+      function mostra(texto, erro) {
+        msg.textContent = texto;
+        msg.classList.toggle("erro", !!erro);
+        msg.hidden = false;
+      }
+
+      form.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        if (!form.reportValidity()) return;
+        if (form.site.value) return; // robô
+
+        if (!BOLETIM_URL.startsWith("https://")) {
+          mostra("Cadastro ainda não configurado. Tente novamente mais tarde.", true);
+          return;
+        }
+
+        const dados = {
+          nome: form.nome.value.trim(),
+          email: form.email.value.trim(),
+          instituicao: form.instituicao.value.trim(),
+          aceite: form.aceite.checked ? "Sim" : "Não"
+        };
+
+        btn.disabled = true;
+        try {
+          // text/plain evita o pré-voo CORS; o Apps Script lê o corpo normalmente
+          await fetch(BOLETIM_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(dados)
+          });
+          form.reset();
+          mostra("Cadastro realizado! Obrigado por acompanhar o Vela.", false);
+        } catch (e) {
+          mostra("Não foi possível concluir o cadastro. Tente novamente.", true);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
 
   <!-- ================= SCRIPT DE CARREGAMENTO EXTERNO + ANIMAÇÃO DOS NÚMEROS ================= -->
   <script>
